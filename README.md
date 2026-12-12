@@ -1,34 +1,22 @@
-# Hotel revenue analysis with Power BI
+# hotel-revenue-powerbi
 
-> 🚧 **Work in progress.** The data model and the first dashboard page are done. More pages are coming.
+Work in progress. Business Intelligence mini-project, ESPRIM 4DS2 (2026-2027).
 
-Mini-project for the Business Intelligence course at ESPRIM (4DS2, 2026-2027).
-The client is a fictional hotel chain, *Open Heaven Hotels*. The goal: follow revenue and find where money is lost.
+Power BI report for a fictional hotel chain (Open Heaven Hotels). The goal is to follow revenue month by month, see how much is lost to cancellations, compare booking channels and see where guests come from.
 
-## Questions the dashboard answers
+![dashboard](screenshots/dashboard.png)
 
-1. How does net revenue move compared with the previous month?
-2. How much revenue is lost to cancellations?
-3. Which booking channels perform best?
-4. Where do guests come from, and which regions bring the most revenue?
+## How it's built
 
-## Data
+Data: two Excel files of reservations (2023 + 2024), around 92k rows together. They came with the course so I didn't upload them (they also have guest names).
 
-Two Excel files of reservations (2023 and 2024), about **92,000 rows** once merged.
-The files came with the course, so they are not in this repo. They also contain guest names.
+Power Query (code in `power-query/`):
+- 2023 and 2024 had the same IDs, so I prefixed the 2023 ones before merging
+- removed the phone column, fixed "no"/"No", empty extras set to 0
+- split the "2 Adults, 1 Child" column into two numbers
+- added a flag for reservations that aren't cancelled but have no check-in date (about 4k of them)
 
-## ETL in Power Query
-
-The full M code is in [`power-query/`](power-query/). The main steps for the fact table:
-
-- make the 2023 IDs unique before merging (`GUEST-` became `GUEST-2023-`), then combine both years
-- drop the phone number column
-- fix inconsistent values (`no` / `No` in cancellation status)
-- empty extra-service costs become 0
-- split "2 Adults, 1 Child" into two number columns
-- add an `Is Incoherent` flag: a reservation that is not cancelled but has no check-in date
-
-## Star schema
+Star schema: one fact table `Reservations` and 7 dimensions (date, geography, guest, room, channel, payment, stay reason). I added a region column to the geography table myself.
 
 ```mermaid
 erDiagram
@@ -41,28 +29,6 @@ erDiagram
     Reservations ||--|| Dim_Guest : "Guest ID"
 ```
 
-`Dim_Date` is a generated calendar (Nov 2022 to Jan 2025). `Dim_Geography` adds a region to each of the 40 nationalities.
+DAX: 9 measures in `dax/measures.dax` (gross/net/lost revenue, previous month, variation, cancellation rate...).
 
-## DAX measures
-
-All 9 are in [`dax/measures.dax`](dax/measures.dax). The two most useful ones:
-
-```dax
-Revenu Perdu = CALCULATE(SUM(Reservations[Total Amount ($)]), Reservations[Cancellation Status] = "Yes")
-Revenu Net Mois Precedent = CALCULATE([Revenu Net], DATEADD(Dim_Date[Date], -1, MONTH))
-```
-
-## Dashboard (page 1)
-
-KPI cards, net revenue vs previous month (line), revenue by booking channel, net revenue by region, lost revenue by room type, and a year slicer.
-
-![Dashboard page 1](screenshots/dashboard.png)
-
-## To do
-
-- [ ] Page listing the incoherent reservations
-- [ ] Channel and cancellation deep dive
-
-## Tools
-
-Power BI Desktop · Power Query (M) · DAX
+Still to do: a page for the incoherent reservations and a deeper look at cancellations.
