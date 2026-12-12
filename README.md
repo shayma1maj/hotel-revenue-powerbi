@@ -15,7 +15,7 @@ Open Heaven Hotels is a fictional hotel chain that wants to understand its reven
 
 ## What the dashboard shows
 
-- Gross revenue is 245.85M, but 89.41M of it is lost to cancellations. That's **36% of the revenue**, with a cancellation rate of 38% over about 92k reservations.
+- Gross revenue is 245.85M, but 89.41M of it is lost to cancellations. That's 36% of the revenue, with a cancellation rate of 38% over about 92k reservations.
 - The loss is almost the same on every room type (around 20% each) and every booking channel. So it doesn't come from one channel or one type of room. It looks more like a general problem with the cancellation policy.
 - Europe brings by far the most revenue, then Asia.
 - Revenue goes up in the middle of 2024, then drops at the end of the period.
@@ -28,14 +28,14 @@ The files came with the course, so they are not in this repo. They also contain 
 
 ## Cleaning in Power Query
 
-The full M code is in the `power-query` folder. On the reservations table:
+The full M code is in the `power-query` folder. What I did on the reservations table:
 
-- **IDs:** both files used the same IDs for different people. I added the year to the 2023 IDs before merging, otherwise two different guests would have been counted as one.
-- **Phone numbers:** removed, they are personal data and useless for the analysis.
-- **Cancellation column:** some values were "no" and others "No". I normalized them, otherwise the filter would show two different values.
-- **Extras:** empty costs set to 0, so the sums work.
-- **Number of guests:** written like "2 Adults, 1 Child". I split it into two number columns.
-- **Incoherent rows:** I added a flag for reservations that are not cancelled but have no check-in date. There are about 4,000 of them. I keep them but count them separately.
+- Both files used the same IDs for different people, so I added the year to the 2023 IDs before merging. Without that, two guests would have been counted as one.
+- I removed the phone numbers (personal data, not useful here).
+- Some cancellation values were "no" and others "No", which would show up as two values in the filter, so I normalized them.
+- Empty extra costs became 0 so the sums work.
+- "2 Adults, 1 Child" was split into two number columns.
+- I flagged reservations that are not cancelled but have no check-in date (about 4,000). They stay in the data but are counted separately.
 
 ## Data model
 
@@ -60,10 +60,10 @@ erDiagram
 
 The 9 measures are in the `dax` folder. The main ones:
 
-- **Revenu Brut:** total amount plus extra services
-- **Revenu Perdu:** amount of the cancelled reservations
-- **Revenu Net:** gross minus lost
-- **Revenu Net Mois Precedent:** net revenue of the previous month, used to compare with the current one
+- Revenu Brut: total amount plus extra services
+- Revenu Perdu: amount of the cancelled reservations
+- Revenu Net: gross minus lost
+- Revenu Net Mois Precedent: net revenue of the previous month, used to compare with the current one
 
 ```dax
 Revenu Perdu = CALCULATE(SUM(Reservations[Total Amount ($)]), Reservations[Cancellation Status] = "Yes")
@@ -74,8 +74,8 @@ The others are the variation in %, the cancellation rate, the share of lost reve
 
 ## Things I had to think about
 
-- **Which date to use.** A reservation has a booking date, a check-in date and a check-out date. I linked the calendar to the booking date, so the revenue of a reservation is counted in the month it was booked.
-- **Month order.** At first the months on the line chart were in alphabetical order. I had to sort the axis by the "Annee Mois" column.
+- A reservation has a booking date, a check-in date and a check-out date. I linked the calendar to the booking date, so the revenue of a reservation is counted in the month it was booked.
+- At first the months on the line chart were in alphabetical order. I had to sort the axis by the "Annee Mois" column.
 
 ## Next steps
 
