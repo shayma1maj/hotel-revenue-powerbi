@@ -1,0 +1,4 @@
+# Power BI file and course data (contain guest names)
+*.pbix
+data/
+*.xlsx
