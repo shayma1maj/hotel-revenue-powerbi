@@ -1,6 +1,6 @@
-# hotel-revenue-powerbi
+# Hotel revenue (Power BI)
 
-Work in progress. Business Intelligence mini-project, ESPRIM 4DS2 (2026-2027).
+Work in progress. Business Intelligence project, ESPRIM, 4DS2, fall 2026.
 
 Power BI report for a fictional hotel chain (Open Heaven Hotels). The goal is to follow revenue month by month, see how much is lost to cancellations, compare booking channels and see where guests come from.
 
@@ -8,11 +8,11 @@ Power BI report for a fictional hotel chain (Open Heaven Hotels). The goal is to
 
 ## How it's built
 
-Data: two Excel files of reservations (2023 + 2024), around 92k rows together. They came with the course so I didn't upload them (they also have guest names).
+Data: two Excel files of reservations (2023 and 2024), around 92k rows together. They came with the course so I didn't upload them (they also have guest names).
 
-Power Query (code in `power-query/`):
+Power Query (code in the `power-query` folder):
 - 2023 and 2024 had the same IDs, so I prefixed the 2023 ones before merging
-- removed the phone column, fixed "no"/"No", empty extras set to 0
+- removed the phone column, fixed the lowercase "no" in the cancellation column, empty extras set to 0
 - split the "2 Adults, 1 Child" column into two numbers
 - added a flag for reservations that aren't cancelled but have no check-in date (about 4k of them)
 
@@ -29,6 +29,6 @@ erDiagram
     Reservations ||--|| Dim_Guest : "Guest ID"
 ```
 
-DAX: 9 measures in `dax/measures.dax` (gross/net/lost revenue, previous month, variation, cancellation rate...).
+DAX: 9 measures in the `dax` folder (gross, net and lost revenue, previous month, variation, cancellation rate...).
 
 Still to do: a page for the incoherent reservations and a deeper look at cancellations.
