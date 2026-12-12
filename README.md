@@ -56,13 +56,12 @@ Revenu Net Mois Precedent = CALCULATE([Revenu Net], DATEADD(Dim_Date[Date], -1, 
 
 KPI cards, net revenue vs previous month (line), revenue by booking channel, net revenue by region, lost revenue by room type, and a year slicer.
 
-*Screenshot coming soon.*
+![Dashboard page 1](screenshots/dashboard.png)
 
 ## To do
 
 - [ ] Page listing the incoherent reservations
 - [ ] Channel and cancellation deep dive
-- [ ] Screenshots
 
 ## Tools
 
