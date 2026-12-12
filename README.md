@@ -2,7 +2,7 @@
 
 > 🚧 **Work in progress.** The data model and the first dashboard page are done. More pages are coming.
 
-Mini-project for the Business Intelligence course at ESPRIM (4DS2, 2026-2027). It's a team assignment, but I built everything here myself: ETL, model, measures and dashboard.
+Mini-project for the Business Intelligence course at ESPRIM (4DS2, 2026-2027).
 The client is a fictional hotel chain, *Open Heaven Hotels*. The goal: follow revenue and find where money is lost.
 
 ## Questions the dashboard answers
