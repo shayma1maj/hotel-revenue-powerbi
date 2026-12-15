@@ -1,4 +1,14 @@
-# Power BI file and course data (contain guest names)
+# Power BI local files
 *.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/
+
+# Data files (not shared)
 data/
 *.xlsx
+*.csv
+
+# Python
+.ipynb_checkpoints/
+__pycache__/
