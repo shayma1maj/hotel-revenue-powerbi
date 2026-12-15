@@ -1,0 +1,241 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e59b1b7419c202986cf6",
+  "position": {
+    "x": 20,
+    "y": 120,
+    "z": 1600,
+    "height": 940,
+    "width": 1640,
+    "tabOrder": 1600
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Date"
+                    }
+                  },
+                  "Property": "Annee Mois"
+                }
+              },
+              "queryRef": "Dim_Date.Annee Mois",
+              "nativeQueryRef": "Annee Mois",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Revenu Brut"
+                }
+              },
+              "queryRef": "Reservations.Revenu Brut",
+              "nativeQueryRef": "Revenu Brut",
+              "displayName": "Gross revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Revenu Brut Mois Precedent"
+                }
+              },
+              "queryRef": "Reservations.Revenu Brut Mois Precedent",
+              "nativeQueryRef": "Revenu Brut Mois Precedent",
+              "displayName": "Gross prev. month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Variation Revenu Brut %"
+                }
+              },
+              "queryRef": "Reservations.Variation Revenu Brut %",
+              "nativeQueryRef": "Variation Revenu Brut %",
+              "displayName": "Gross change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Revenu Net"
+                }
+              },
+              "queryRef": "Reservations.Revenu Net",
+              "nativeQueryRef": "Revenu Net",
+              "displayName": "Net revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Revenu Net Mois Precedent"
+                }
+              },
+              "queryRef": "Reservations.Revenu Net Mois Precedent",
+              "nativeQueryRef": "Revenu Net Mois Precedent",
+              "displayName": "Net prev. month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Variation Revenu Net %"
+                }
+              },
+              "queryRef": "Reservations.Variation Revenu Net %",
+              "nativeQueryRef": "Variation Revenu Net %",
+              "displayName": "Net change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Revenu Perdu"
+                }
+              },
+              "queryRef": "Reservations.Revenu Perdu",
+              "nativeQueryRef": "Revenu Perdu",
+              "displayName": "Lost revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Revenu Perdu Mois Precedent"
+                }
+              },
+              "queryRef": "Reservations.Revenu Perdu Mois Precedent",
+              "nativeQueryRef": "Revenu Perdu Mois Precedent",
+              "displayName": "Lost prev. month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Variation Revenu Perdu %"
+                }
+              },
+              "queryRef": "Reservations.Variation Revenu Perdu %",
+              "nativeQueryRef": "Variation Revenu Perdu %",
+              "displayName": "Lost change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "% Revenu Perdu"
+                }
+              },
+              "queryRef": "Reservations.% Revenu Perdu",
+              "nativeQueryRef": "% Revenu Perdu",
+              "displayName": "% lost"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Date"
+                  }
+                },
+                "Property": "Annee Mois"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross, net and lost revenue: current vs previous month'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

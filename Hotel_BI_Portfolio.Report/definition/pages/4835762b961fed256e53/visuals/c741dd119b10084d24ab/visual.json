@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c741dd119b10084d24ab",
+  "position": {
+    "x": 20,
+    "y": 120,
+    "z": 1500,
+    "height": 150,
+    "width": 450,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Param Reduction Annulations"
+                    }
+                  },
+                  "Property": "Reduction Annulations"
+                }
+              },
+              "queryRef": "Param Reduction Annulations.Reduction Annulations",
+              "nativeQueryRef": "Reduction Annulations",
+              "active": true,
+              "displayName": "Target drop in cancellations"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Single'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Target drop in cancellations'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
