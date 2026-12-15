@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Hotel_BI_Portfolio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "67e15f98-8fe9-4caf-b066-d1ae92d47ca7"
+  }
+}
