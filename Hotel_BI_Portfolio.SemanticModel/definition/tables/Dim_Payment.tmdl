@@ -1,0 +1,23 @@
+table Dim_Payment
+	lineageTag: c61d5524-6e93-4d19-826b-82027391dbeb
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: c1c2145c-e33b-4eef-ab34-7ba97c3ef96d
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Payment = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Reservations, {"Payment Method"}))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

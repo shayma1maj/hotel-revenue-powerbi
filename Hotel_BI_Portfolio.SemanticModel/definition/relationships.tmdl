@@ -1,0 +1,35 @@
+relationship AutoDetected_8d45440d-3447-43f0-b8e8-313503d75351
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Dim_Guest.'Guest ID'
+	toColumn: Reservations.'Guest ID'
+
+relationship AutoDetected_9a0eadbb-3a14-4c23-bff2-f5c45fae7846
+	fromColumn: Reservations.Nationality
+	toColumn: Dim_Geography.Nationality
+
+relationship AutoDetected_40182b29-28f1-43cc-b669-f2895e47b34f
+	fromColumn: Reservations.'Room Type'
+	toColumn: Dim_Room.'Room Type'
+
+relationship AutoDetected_e5ae983f-712f-4ddb-847e-688c0b34af97
+	fromColumn: Reservations.'Booking Channel'
+	toColumn: Dim_Channel.'Booking Channel'
+
+relationship AutoDetected_f76f97eb-e5b3-4dbc-8c5c-b11400571de2
+	fromColumn: Reservations.'Payment Method'
+	toColumn: Dim_Payment.'Payment Method'
+
+relationship AutoDetected_2d2f1d75-f9f3-4b9d-afb4-5462d47e5661
+	fromColumn: Reservations.'Stay Reason'
+	toColumn: Dim_StayReason.'Stay Reason'
+
+relationship 722214d0-ea92-dd6f-4bc0-c67a176c0fd0
+	fromColumn: Reservations.'Booking Date'
+	toColumn: Dim_Date.Date
+
+relationship 0aafdbe8-fb7d-428b-8bfe-4fc25c428153
+	isActive: false
+	fromColumn: Reservations.'Check-In Date'
+	toColumn: Dim_Date.Date
+

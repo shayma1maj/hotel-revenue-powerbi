@@ -1,0 +1,102 @@
+table Dim_Date
+	lineageTag: d3cf831a-96b2-4aac-94a0-0e36af07610d
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 5a5c2968-d7e0-4a0f-ac34-2d09b59c8742
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Annee
+		dataType: int64
+		formatString: 0
+		lineageTag: fbb8bd3f-5b55-407f-82a5-bb46da3e383e
+		summarizeBy: sum
+		sourceColumn: Annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 02ff0c43-e3d9-4d24-9e87-20f3b5eda272
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mois Num'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8d51154-057b-40c6-a53b-db2514d019f5
+		summarizeBy: sum
+		sourceColumn: Mois Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: string
+		lineageTag: 08a5fa27-6e2d-43ee-b94f-79b161e97226
+		summarizeBy: none
+		sourceColumn: Mois
+		sortByColumn: 'Mois Num'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Annee Mois'
+		dataType: string
+		lineageTag: 26a95b5c-6cc5-4541-84bc-c8012a9b4b5f
+		summarizeBy: none
+		sourceColumn: Annee Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jour Semaine'
+		dataType: string
+		lineageTag: fd531037-0d3b-4926-af08-d739d4f17aef
+		summarizeBy: none
+		sourceColumn: Jour Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mois Date'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 50ec850a-b752-44d3-9355-04fa07cc333c
+		summarizeBy: none
+		sourceColumn: Mois Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Debut = #date(2022, 11, 1),
+				    Fin = #date(2025, 1, 31),
+				    Liste = List.Dates(Debut, Duration.Days(Fin - Debut) + 1, #duration(1, 0, 0, 0)),
+				    T = Table.FromList(Liste, Splitter.SplitByNothing(), {"Date"}),
+				    Typee = Table.TransformColumnTypes(T, {{"Date", type date}}),
+				    Annee = Table.AddColumn(Typee, "Annee", each Date.Year([Date]), Int64.Type),
+				    Trimestre = Table.AddColumn(Annee, "Trimestre", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    MoisNum = Table.AddColumn(Trimestre, "Mois Num", each Date.Month([Date]), Int64.Type),
+				    Mois = Table.AddColumn(MoisNum, "Mois", each Text.Proper(Date.MonthName([Date], "en-US")), type text),
+				    AnneeMois = Table.AddColumn(Mois, "Annee Mois", each Date.ToText([Date], "yyyy-MM"), type text),
+				    Jour = Table.AddColumn(AnneeMois, "Jour Semaine", each Text.Proper(Date.DayOfWeekName([Date], "en-US")), type text),
+				    MoisDate = Table.AddColumn(Jour, "Mois Date", each Date.StartOfMonth([Date]), type date)
+				in
+				    MoisDate
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

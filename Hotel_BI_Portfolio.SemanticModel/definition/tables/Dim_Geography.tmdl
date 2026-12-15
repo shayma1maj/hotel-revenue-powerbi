@@ -1,0 +1,43 @@
+table Dim_Geography
+	lineageTag: dcbcf841-3866-4e3f-9ba7-ca65882b247b
+
+	column Nationality
+		dataType: string
+		lineageTag: d4dd6e34-1379-4197-a26a-6d7dd113455d
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 70ed2eeb-006b-43f0-8b70-d889ba53856c
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Geography = m
+		mode: import
+		source =
+				let
+				    Regions = #table({"Nationality", "Region"}, {
+				        {"Canada", "North America"}, {"USA", "North America"},
+				        {"Mexico", "Latin America"}, {"Argentina", "Latin America"}, {"Brazil", "Latin America"}, {"Chile", "Latin America"}, {"Colombia", "Latin America"},
+				        {"Denmark", "Europe"}, {"France", "Europe"}, {"Germany", "Europe"}, {"Greece", "Europe"}, {"Italy", "Europe"}, {"Netherlands", "Europe"}, {"Norway", "Europe"}, {"Portugal", "Europe"}, {"Russia", "Europe"}, {"Spain", "Europe"}, {"Sweden", "Europe"}, {"Switzerland", "Europe"}, {"UK", "Europe"}, {"Ukraine", "Europe"},
+				        {"China", "Asia"}, {"India", "Asia"}, {"Indonesia", "Asia"}, {"Japan", "Asia"}, {"Malaysia", "Asia"}, {"Philippines", "Asia"}, {"South Korea", "Asia"}, {"Thailand", "Asia"}, {"Vietnam", "Asia"},
+				        {"Saudi Arabia", "Middle East"}, {"UAE", "Middle East"}, {"Turkey", "Middle East"},
+				        {"Egypt", "Africa"}, {"Ghana", "Africa"}, {"Kenya", "Africa"}, {"Nigeria", "Africa"}, {"South Africa", "Africa"},
+				        {"Australia", "Oceania"}, {"New Zealand", "Oceania"}
+				    }),
+				    Pays = Table.Distinct(Table.SelectColumns(Reservations, {"Nationality"})),
+				    Fusion = Table.NestedJoin(Pays, {"Nationality"}, Regions, {"Nationality"}, "R", JoinKind.LeftOuter),
+				    Resultat = Table.ExpandTableColumn(Fusion, "R", {"Region"}),
+				    Types = Table.TransformColumnTypes(Resultat, {{"Nationality", type text}, {"Region", type text}})
+				in
+				    Types
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

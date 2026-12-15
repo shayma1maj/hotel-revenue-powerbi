@@ -1,0 +1,44 @@
+table 'Controles Qualite'
+	lineageTag: ab868d4f-e155-4e76-a59a-ac3d1d1cc532
+
+	column Ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 119de984-a878-482c-a051-30f6bced4a5f
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Controle
+		dataType: string
+		lineageTag: 722cbd47-bdf4-459c-8664-e1a74a3b0773
+		summarizeBy: none
+		sourceColumn: [Controle]
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traitement
+		dataType: string
+		lineageTag: 0c4814b2-e084-4eb2-b1e0-ac8f9fbbe470
+		summarizeBy: none
+		sourceColumn: [Traitement]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Controles Qualite' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Ordre", INTEGER, "Controle", STRING, "Traitement", STRING,
+				    {
+				        {1, "Booking not cancelled but with no stay dates (no-show or cancellation never entered)", "Counted as lost revenue"},
+				        {2, "Cancellation status typed wrong (lowercase no)", "Standardised to No in Power Query"},
+				        {3, "Inconsistent dates (wrong lead time or check-in before booking)", "Flagged and kept, small impact on revenue"},
+				        {4, "Stay with no extra services amount", "Extras counted as 0 (cautious estimate)"},
+				        {5, "Stay with no guest rating", "Left out of the average rating"},
+				        {6, "Invalid phone number (negative values)", "Column removed (personal data not needed)"}
+				    }
+				)
+

@@ -1,0 +1,23 @@
+table Dim_Room
+	lineageTag: 8d16961a-cd41-4ab4-a96b-28d67b04fe24
+
+	column 'Room Type'
+		dataType: string
+		lineageTag: b80ad0a0-66ee-47a6-8132-67e124ebb892
+		summarizeBy: none
+		sourceColumn: Room Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Room = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Reservations, {"Room Type"}))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

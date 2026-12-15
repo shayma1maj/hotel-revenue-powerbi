@@ -1,0 +1,153 @@
+{
+  "name": "OpenHeaven-825e2104.json",
+  "dataColors": [
+    "#0E2A47",
+    "#2A7F8E",
+    "#C8A24A",
+    "#D9534F",
+    "#6B7A90",
+    "#8FB8C4",
+    "#E3C77F",
+    "#4C6A92",
+    "#B5651D",
+    "#7FA37F"
+  ],
+  "good": "#2E8B57",
+  "neutral": "#C8A24A",
+  "bad": "#D9534F",
+  "maximum": "#0E2A47",
+  "center": "#C8A24A",
+  "minimum": "#DCE6F0",
+  "null": "#BFBFBF",
+  "foreground": "#1F2A37",
+  "foregroundNeutralSecondary": "#6B7A90",
+  "foregroundNeutralTertiary": "#9AA5B5",
+  "background": "#FFFFFF",
+  "backgroundLight": "#E9EDF2",
+  "backgroundNeutral": "#D5DCE5",
+  "tableAccent": "#0E2A47",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0E2A47"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0E2A47"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0E2A47"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#1F2A37"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E1E6ED"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0E2A47"
+              }
+            },
+            "transparency": 92,
+            "position": "Outer",
+            "preset": "BottomRight"
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#0E2A47"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#6B7A90"
+              }
+            }
+          }
+        ],
+        "padding": [
+          {
+            "top": 10,
+            "bottom": 10,
+            "left": 12,
+            "right": 12
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#0E2A47"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 11
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 11
+          }
+        ],
+        "total": [
+          {
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}

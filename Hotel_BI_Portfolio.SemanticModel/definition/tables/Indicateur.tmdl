@@ -1,0 +1,52 @@
+table Indicateur
+	lineageTag: c6120ae6-6065-4bb3-9692-bbdd33476570
+
+	column Indicateur
+		dataType: string
+		lineageTag: 1811e3cc-330d-418f-8f9e-30d47c4a8f63
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Indicateur Ordre'
+
+		relatedColumnDetails
+			groupByColumn: 'Indicateur Champs'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicateur Champs'
+		dataType: string
+		isHidden
+		lineageTag: 8d8c8fe2-63f9-4272-9122-eddfb1ecb14c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Indicateur Ordre'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicateur Ordre'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24144038-f946-436c-a736-f0a8221537ef
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicateur = calculated
+		mode: import
+		source =
+				{
+				    ("Net revenue", NAMEOF('Reservations'[Revenu Net]), 0),
+				    ("Lost revenue", NAMEOF('Reservations'[Revenu Perdu]), 1),
+				    ("Bookings", NAMEOF('Reservations'[Nb Reservations]), 2),
+				    ("Cancellation rate", NAMEOF('Reservations'[Taux Annulation]), 3),
+				    ("Average booking value", NAMEOF('Reservations'[Panier Moyen]), 4)
+				}
+

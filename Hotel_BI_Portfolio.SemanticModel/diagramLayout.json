@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1988,
+            "y": 0
+          },
+          "nodeIndex": "Reservations",
+          "nodeLineageTag": "b4c546c5-916d-4574-805d-6bb09e08982e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 86
+          },
+          "nodeIndex": "Dim_Channel",
+          "nodeLineageTag": "7dcf1cad-06ae-40aa-982b-4a079fa9b2b0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 26
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "d3cf831a-96b2-4aac-94a0-0e36af07610d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 86
+          },
+          "nodeIndex": "Dim_Geography",
+          "nodeLineageTag": "dcbcf841-3866-4e3f-9ba7-ca65882b247b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 62
+          },
+          "nodeIndex": "Dim_Guest",
+          "nodeLineageTag": "d4ea78b3-5a52-44f1-9a6f-dd594e492fe0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 98
+          },
+          "nodeIndex": "Dim_Payment",
+          "nodeLineageTag": "c61d5524-6e93-4d19-826b-82027391dbeb",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 98
+          },
+          "nodeIndex": "Dim_Room",
+          "nodeLineageTag": "8d16961a-cd41-4ab4-a96b-28d67b04fe24",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 98
+          },
+          "nodeIndex": "Dim_StayReason",
+          "nodeLineageTag": "555e67ce-1c4b-45e1-8ac9-9e77acd0299e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 74
+          },
+          "nodeIndex": "Controles Qualite",
+          "nodeLineageTag": "ab868d4f-e155-4e76-a59a-ac3d1d1cc532",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 74
+          },
+          "nodeIndex": "Indicateur",
+          "nodeLineageTag": "c6120ae6-6065-4bb3-9692-bbdd33476570",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 50
+          },
+          "nodeIndex": "Param Acompte",
+          "nodeLineageTag": "dfea8d57-b073-40a1-8746-110996563d62",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 50
+          },
+          "nodeIndex": "Param Reduction Annulations",
+          "nodeLineageTag": "8a6b6dfe-13d1-47a1-8228-8e79f6c52d01",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 86
+          },
+          "nodeIndex": "Periode",
+          "nodeLineageTag": "ff2916ab-7346-4e1c-a01a-baf1c6a28300",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 10,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

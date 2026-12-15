@@ -1,0 +1,49 @@
+/// Time intelligence: switch every measure between its value, year to date, previous year and change versus previous year.
+table Periode
+	lineageTag: ff2916ab-7346-4e1c-a01a-baf1c6a28300
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem Value = SELECTEDMEASURE()
+
+		calculationItem 'Year to date' =
+				VAR derniere = CALCULATE(MAX(Reservations[Booking Date]), REMOVEFILTERS())
+				VAR fin = MIN(MAX(Dim_Date[Date]), derniere)
+				RETURN IF(ISBLANK(MAX(Dim_Date[Date])) || MIN(Dim_Date[Date]) > derniere, SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATESBETWEEN(Dim_Date[Date], DATE(YEAR(fin), 1, 1), fin)))
+
+		calculationItem 'Previous year' =
+				VAR derniere = CALCULATE(MAX(Reservations[Booking Date]), REMOVEFILTERS())
+				VAR fin = MIN(MAX(Dim_Date[Date]), derniere)
+				VAR debut = MAX(MIN(Dim_Date[Date]), DATE(YEAR(fin), 1, 1))
+				RETURN IF(ISBLANK(MAX(Dim_Date[Date])) || MIN(Dim_Date[Date]) > derniere, SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATESBETWEEN(Dim_Date[Date], EDATE(debut, -12), EDATE(fin, -12))))
+
+		calculationItem 'Change vs PY' =
+				VAR derniere = CALCULATE(MAX(Reservations[Booking Date]), REMOVEFILTERS())
+				VAR fin = MIN(MAX(Dim_Date[Date]), derniere)
+				VAR debut = MAX(MIN(Dim_Date[Date]), DATE(YEAR(fin), 1, 1))
+				VAR actuel = CALCULATE(SELECTEDMEASURE(), DATESBETWEEN(Dim_Date[Date], debut, fin))
+				VAR precedent = CALCULATE(SELECTEDMEASURE(), DATESBETWEEN(Dim_Date[Date], EDATE(debut, -12), EDATE(fin, -12)))
+				RETURN IF(ISBLANK(MAX(Dim_Date[Date])) || MIN(Dim_Date[Date]) > derniere, BLANK(), IF(NOT ISBLANK(precedent), DIVIDE(actuel - precedent, precedent)))
+
+			formatStringDefinition = "0.0 %;-0.0 %;0.0 %"
+
+	column Periode
+		dataType: string
+		lineageTag: 6ad49d9a-d366-4253-a57c-110141179dcd
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03772809-f580-4281-ac48-b719b7bb0898
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

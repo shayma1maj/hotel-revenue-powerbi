@@ -1,0 +1,8 @@
+/// Demo of row level security: this manager only sees reservations from Asie.
+role 'Responsable Asie'
+	modelPermission: read
+
+	tablePermission Dim_Geography = [Region] = "Asia"
+
+	annotation PBI_Id = 76d6e01271db41dbb1675f698b001eae
+

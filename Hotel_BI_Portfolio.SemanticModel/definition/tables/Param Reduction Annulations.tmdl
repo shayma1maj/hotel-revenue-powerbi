@@ -1,0 +1,18 @@
+table 'Param Reduction Annulations'
+	lineageTag: 8a6b6dfe-13d1-47a1-8228-8e79f6c52d01
+
+	column 'Reduction Annulations'
+		dataType: double
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 22a27d7f-7de5-4b8a-adc6-ae6fb741ccd5
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Param Reduction Annulations' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.05)
+
+	annotation PBI_Id = 26130b4d866e42aa8dcb52ff4a10bb30
+

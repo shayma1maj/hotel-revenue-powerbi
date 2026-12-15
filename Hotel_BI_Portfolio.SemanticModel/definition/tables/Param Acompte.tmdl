@@ -1,0 +1,18 @@
+table 'Param Acompte'
+	lineageTag: dfea8d57-b073-40a1-8746-110996563d62
+
+	column Acompte
+		dataType: double
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 8f3da4c7-4d12-4616-b377-f29f582eb358
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Param Acompte' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.05)
+
+	annotation PBI_Id = ef110eb0a54e41cdb4a95ed1e32141e5
+

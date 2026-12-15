@@ -1,0 +1,663 @@
+table Reservations
+	lineageTag: b4c546c5-916d-4574-805d-6bb09e08982e
+
+	/// Total booked revenue: room amount plus extra services, for all reservations.
+	measure 'Revenu Brut' = SUM(Reservations[Total Amount ($)]) + SUM(Reservations[Extra Services Costs ($)])
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: b59b9769-de3c-487a-9c6b-daad5ce2d1b9
+
+	/// Room revenue lost to cancellations and to reservations that never stayed (no-show or cancellation not recorded).
+	measure 'Revenu Perdu' = CALCULATE(SUM(Reservations[Total Amount ($)]), Reservations[Cancellation Status] = "Yes" || Reservations[Is Incoherent] = TRUE())
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: f1cf97f3-1be5-4691-a86f-8569ebc0fb1a
+
+	/// Revenue actually earned: gross revenue minus lost revenue.
+	measure 'Revenu Net' = [Revenu Brut] - [Revenu Perdu]
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: afad9e90-5b62-4d51-a462-8142aa9d6442
+
+	/// Share of gross revenue that was lost.
+	measure '% Revenu Perdu' = DIVIDE([Revenu Perdu], [Revenu Brut])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Revenue
+		lineageTag: 22c0b217-e784-478b-b66f-36f2a1fe6ad9
+
+	/// Net revenue of the previous month (booking date).
+	measure 'Revenu Net Mois Precedent' = CALCULATE([Revenu Net], DATEADD(Dim_Date[Date], -1, MONTH))
+		formatString: \$#,0
+		displayFolder: Revenue\Previous month
+		lineageTag: c4b281d2-5e3f-4d82-9b86-efb87350a9e1
+
+	/// Change of net revenue versus the previous month.
+	measure 'Variation Revenu Net %' = DIVIDE([Revenu Net] - [Revenu Net Mois Precedent], [Revenu Net Mois Precedent])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Revenue\Previous month
+		lineageTag: 01721116-dc6e-445a-aa83-f735f0c08a42
+
+	/// Number of reservations.
+	measure 'Nb Reservations' = COUNTROWS(Reservations)
+		formatString: 0
+		displayFolder: Bookings
+		lineageTag: 7811b58d-2d05-4ea1-9740-758a7727a86f
+
+	/// Share of reservations that were cancelled or never stayed.
+	measure 'Taux Annulation' = DIVIDE([Nb Annulations], [Nb Reservations])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Cancellations
+		lineageTag: 9cc9a878-5f7d-4d67-bd5a-82fd3947e06d
+
+	/// Reservations marked as not cancelled but without any stay dates.
+	measure 'Nb Incoherences' = CALCULATE(COUNTROWS(Reservations), Reservations[Is Incoherent] = TRUE())
+		formatString: 0
+		displayFolder: Data quality
+		lineageTag: 163eb8dc-bdcf-441f-a32a-b44025c0bfe5
+
+	/// Gross revenue of the previous month (booking date).
+	measure 'Revenu Brut Mois Precedent' = CALCULATE([Revenu Brut], DATEADD(Dim_Date[Date], -1, MONTH))
+		formatString: \$#,0
+		displayFolder: Revenue\Previous month
+		lineageTag: 2c0ba139-5507-469b-9b1f-19597b7aafdd
+
+	/// Change of gross revenue versus the previous month.
+	measure 'Variation Revenu Brut %' = DIVIDE([Revenu Brut] - [Revenu Brut Mois Precedent], [Revenu Brut Mois Precedent])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Revenue\Previous month
+		lineageTag: 254401af-f7a7-45e0-9bdc-08a7a2fe9314
+
+	/// Lost revenue of the previous month (booking date).
+	measure 'Revenu Perdu Mois Precedent' = CALCULATE([Revenu Perdu], DATEADD(Dim_Date[Date], -1, MONTH))
+		formatString: \$#,0
+		displayFolder: Revenue\Previous month
+		lineageTag: 827bb6dd-af3a-41f8-8b00-f238043ec140
+
+	/// Change of lost revenue versus the previous month.
+	measure 'Variation Revenu Perdu %' = DIVIDE([Revenu Perdu] - [Revenu Perdu Mois Precedent], [Revenu Perdu Mois Precedent])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Revenue\Previous month
+		lineageTag: f5b3480c-a84d-434b-9348-6551fc7faad0
+
+	/// Reservations cancelled or never stayed.
+	measure 'Nb Annulations' = CALCULATE(COUNTROWS(Reservations), Reservations[Cancellation Status] = "Yes" || Reservations[Is Incoherent] = TRUE())
+		formatString: #,0
+		displayFolder: Cancellations
+		lineageTag: de068c5b-c95a-4ade-b397-a47773e31a13
+
+	/// Reservations with Cancellation Status = Yes in the source files.
+	measure 'Nb Annulations Declarees' = CALCULATE(COUNTROWS(Reservations), Reservations[Cancellation Status] = "Yes")
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: d3066156-a989-42f2-a187-d1592871bc10
+
+	/// Room amount of the reservations without stay dates.
+	measure 'Montant Incoherences' = CALCULATE(SUM(Reservations[Total Amount ($)]), Reservations[Is Incoherent] = TRUE())
+		formatString: \$#,0
+		displayFolder: Data quality
+		lineageTag: 289a9143-5bd3-4d2d-abee-c94f1108c0e5
+
+	/// Share of reservations without stay dates.
+	measure '% Incoherences' = DIVIDE([Nb Incoherences], [Nb Reservations])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Data quality
+		lineageTag: d7d2efb5-0c11-4e0d-9cd3-c953d41a34c5
+
+	/// Reservations that actually stayed.
+	measure 'Nb Sejours Realises' = [Nb Reservations] - [Nb Annulations]
+		formatString: #,0
+		displayFolder: Guests
+		lineageTag: 3fc56980-ef9f-4243-9f2e-18b67d63eeae
+
+	/// Distinct guests.
+	measure 'Nb Clients' = DISTINCTCOUNT(Reservations[Guest ID])
+		formatString: #,0
+		displayFolder: Guests
+		lineageTag: 9907227a-aac6-4af9-88c5-13cb2bee49f0
+
+	/// Average guest rating (1 to 5), stays with a rating only.
+	measure 'Note Moyenne' = AVERAGE(Reservations[Guest Rating (1-5)])
+		formatString: 0.00
+		displayFolder: Guests
+		lineageTag: 4a673012-c3d3-4cfd-ad9a-8bab123c3969
+
+	/// Average length of stay in nights.
+	measure 'Duree Moyenne Sejour' = AVERAGEX(FILTER(Reservations, NOT ISBLANK(Reservations[Duree Sejour (nuits)])), Reservations[Duree Sejour (nuits)])
+		formatString: 0.0
+		displayFolder: Guests
+		lineageTag: 6c2d6c66-e8ba-4efe-943b-ad1c9b4c4ab8
+
+	/// Average gross revenue per reservation.
+	measure 'Panier Moyen' = DIVIDE([Revenu Brut], [Nb Reservations])
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: 1a91b3ff-fdff-4a33-87fa-b3791949203a
+
+	/// Revenue from extra services (spa, dining, etc.).
+	measure 'Revenu Extras' = SUM(Reservations[Extra Services Costs ($)])
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: e49b20cd-44f7-4436-aca5-3a81e244cc4e
+
+	/// Average lead time in days between booking and arrival.
+	measure 'Delai Moyen Reservation' = AVERAGE(Reservations[Lead Time (days)])
+		formatString: 0.0
+		displayFolder: Cancellations
+		lineageTag: e96c6ee0-9bc1-47b7-ba67-02918669c1f7
+
+	/// Reservations whose cancellation status was not written as Yes or No.
+	measure 'Nb Statuts Mal Saisis' = CALCULATE(COUNTROWS(Reservations), Reservations[Statut Mal Saisi] = TRUE())
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 5bbabac1-434f-4bfb-8be7-37c74640fd7e
+
+	/// Stays with no extra services amount in the source.
+	measure 'Nb Extras Manquants' = CALCULATE(COUNTROWS(Reservations), Reservations[Extras Manquants] = TRUE())
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: a01a49bf-df7f-40a0-bbff-e422ba61001c
+
+	/// Stays whose lead time does not match the dates, or check-in before booking.
+	measure 'Nb Dates Incoherentes' = CALCULATE(COUNTROWS(Reservations), NOT ISBLANK(Reservations[Anomalie Dates]))
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: da98986c-01c1-4621-9217-5e333d21b288
+
+	/// Stays without a guest rating.
+	measure 'Nb Sejours Sans Note' = CALCULATE(COUNTROWS(Reservations), Reservations[Statut Reservation] = "Confirmed", ISBLANK(Reservations[Guest Rating (1-5)]))
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 2b740dd0-8460-4227-84e3-34e1465bc303
+
+	/// Number of rows affected by the quality check of the current row (Controles Qualite table).
+	measure 'Lignes Concernees' = SWITCH(SELECTEDVALUE('Controles Qualite'[Ordre]), 1, [Nb Incoherences], 2, [Nb Statuts Mal Saisis], 3, [Nb Dates Incoherentes], 4, [Nb Extras Manquants], 5, [Nb Sejours Sans Note], 6, [Nb Reservations])
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: acb41709-1c53-4e33-8e12-e3d5783d153e
+
+	/// Share of reservations affected by the quality check.
+	measure '% Lignes Concernees' = DIVIDE([Lignes Concernees], [Nb Reservations])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Data quality
+		lineageTag: d8362871-db3d-4efa-918c-c22542d8c6ce
+
+	/// Room nights sold (sum of nights of the stays).
+	measure 'Nuits Vendues' = SUM(Reservations[Duree Sejour (nuits)])
+		formatString: #,0
+		displayFolder: Hotel performance
+		lineageTag: 3183fe88-2b30-4f79-88c0-70ac5bd2fb6c
+
+	/// Room revenue of the stays that happened.
+	measure 'Revenu Chambres' = CALCULATE(SUM(Reservations[Total Amount ($)]), Reservations[Statut Reservation] = "Confirmed")
+		formatString: \$#,0
+		displayFolder: Hotel performance
+		lineageTag: 10a0a865-4d79-4761-999c-7140e00a8f0a
+
+	/// Average Daily Rate: room revenue divided by nights sold.
+	measure ADR = DIVIDE([Revenu Chambres], [Nuits Vendues])
+		formatString: \$#,0.00
+		displayFolder: Hotel performance
+		lineageTag: 85659b74-1c7f-4658-9bd3-10d75bfd4a26
+
+	/// Net revenue by stay date (check-in) instead of booking date.
+	measure 'Revenu Net Sejour' = CALCULATE([Revenu Net], USERELATIONSHIP(Reservations[Check-In Date], Dim_Date[Date]), Reservations[Statut Reservation] = "Confirmed")
+		formatString: \$#,0
+		displayFolder: Hotel performance
+		lineageTag: 110f64d1-2e50-412e-9d5e-d93f57388226
+
+	/// Nights sold by stay date.
+	measure 'Nuits Vendues Sejour' = CALCULATE([Nuits Vendues], USERELATIONSHIP(Reservations[Check-In Date], Dim_Date[Date]))
+		formatString: #,0
+		displayFolder: Hotel performance
+		lineageTag: 6d6140fd-a040-4187-973a-96719361560f
+
+	/// ADR by stay date.
+	measure 'ADR Sejour' = CALCULATE([ADR], USERELATIONSHIP(Reservations[Check-In Date], Dim_Date[Date]))
+		formatString: \$#,0.00
+		displayFolder: Hotel performance
+		lineageTag: 3876bbc8-d939-4b62-bbd2-68c3eb9aa1e8
+
+	/// Stays by stay date.
+	measure 'Sejours Realises Sejour' = CALCULATE([Nb Sejours Realises], USERELATIONSHIP(Reservations[Check-In Date], Dim_Date[Date]))
+		formatString: #,0
+		displayFolder: Hotel performance
+		lineageTag: 401adc01-91fd-42d8-a3f5-4d028b63891a
+
+	/// Average extra services spending per stay.
+	measure 'Extras par Sejour' = DIVIDE(CALCULATE(SUM(Reservations[Extra Services Costs ($)]), USERELATIONSHIP(Reservations[Check-In Date], Dim_Date[Date])), [Sejours Realises Sejour])
+		formatString: \$#,0.00
+		displayFolder: Hotel performance
+		lineageTag: ee722189-71ba-41ab-b6b7-49c1be6e3bb0
+
+	/// Net revenue of the selected year (2024 by default), by stay date.
+	measure 'Revenu Net Annee' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([Revenu Net Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y)
+		formatString: \$#,0
+		displayFolder: Year over year
+		lineageTag: 408e0cc6-fd42-40fb-aac4-7b27fc92ac47
+
+	/// Net revenue of the year before the selected year.
+	measure 'Revenu Net Annee N-1' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([Revenu Net Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y - 1)
+		formatString: \$#,0
+		displayFolder: Year over year
+		lineageTag: 7a976f9f-2755-4fc5-a763-91992673b3a6
+
+	/// Nights sold in the selected year.
+	measure 'Nuits Vendues Annee' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([Nuits Vendues Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y)
+		formatString: #,0
+		displayFolder: Year over year
+		lineageTag: c72b5b21-5ec1-47f5-937f-f5ecb44dbbdd
+
+	/// Nights sold in the previous year.
+	measure 'Nuits Vendues Annee N-1' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([Nuits Vendues Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y - 1)
+		formatString: #,0
+		displayFolder: Year over year
+		lineageTag: 18f5a9aa-f915-4ad9-a914-fe7085c25166
+
+	/// ADR of the selected year.
+	measure 'ADR Annee' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([ADR Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y)
+		formatString: \$#,0.00
+		displayFolder: Year over year
+		lineageTag: 30387040-c5d5-4ade-80a1-be9500c91597
+
+	/// ADR of the previous year.
+	measure 'ADR Annee N-1' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([ADR Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y - 1)
+		formatString: \$#,0.00
+		displayFolder: Year over year
+		lineageTag: 1a165e8e-4b8d-4563-9e88-7d614336d40c
+
+	/// Stays of the selected year.
+	measure 'Sejours Annee' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([Sejours Realises Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y)
+		formatString: #,0
+		displayFolder: Year over year
+		lineageTag: 50719abb-821c-4a27-96ee-d37e927c6c9d
+
+	/// Stays of the previous year.
+	measure 'Sejours Annee N-1' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN CALCULATE([Sejours Realises Sejour], REMOVEFILTERS(Dim_Date), Dim_Date[Annee] = y - 1)
+		formatString: #,0
+		displayFolder: Year over year
+		lineageTag: 25f513d5-f97d-4006-9b20-3728a2241bfe
+
+	/// Text label with arrow: change of net revenue versus the previous year.
+	measure 'Evol Revenu Net' = VAR v = DIVIDE([Revenu Net Annee] - [Revenu Net Annee N-1], [Revenu Net Annee N-1]) RETURN IF(ISBLANK(v), "n/a", IF(v >= 0, "▲ +", "▼ ") & FORMAT(v, "0.0%", "en-US"))
+		displayFolder: Year over year
+		lineageTag: 928ace0f-873c-4494-8e8a-7b8a70adf296
+
+	/// Text label with arrow: change of nights sold versus the previous year.
+	measure 'Evol Nuits Vendues' = VAR v = DIVIDE([Nuits Vendues Annee] - [Nuits Vendues Annee N-1], [Nuits Vendues Annee N-1]) RETURN IF(ISBLANK(v), "n/a", IF(v >= 0, "▲ +", "▼ ") & FORMAT(v, "0.0%", "en-US"))
+		displayFolder: Year over year
+		lineageTag: be958d68-e240-4eed-942c-705d56210f7c
+
+	/// Text label with arrow: change of ADR versus the previous year.
+	measure 'Evol ADR' = VAR v = DIVIDE([ADR Annee] - [ADR Annee N-1], [ADR Annee N-1]) RETURN IF(ISBLANK(v), "n/a", IF(v >= 0, "▲ +", "▼ ") & FORMAT(v, "0.0%", "en-US"))
+		displayFolder: Year over year
+		lineageTag: d7aa9c09-5284-4700-854a-3c575eeba6c9
+
+	/// Text label with arrow: change of stays versus the previous year.
+	measure 'Evol Sejours' = VAR v = DIVIDE([Sejours Annee] - [Sejours Annee N-1], [Sejours Annee N-1]) RETURN IF(ISBLANK(v), "n/a", IF(v >= 0, "▲ +", "▼ ") & FORMAT(v, "0.0%", "en-US"))
+		displayFolder: Year over year
+		lineageTag: 002b1317-325b-4999-8dde-37739059969e
+
+	/// Text giving the analysed year and the comparison year.
+	measure 'Annee Analysee' = VAR y = IF(HASONEVALUE(Dim_Date[Annee]), VALUES(Dim_Date[Annee]), 2024) RETURN "Year " & y & " vs " & (y - 1)
+		displayFolder: Year over year
+		lineageTag: 89ebc0e1-3e5e-4c87-af79-1431069b980f
+
+	/// Simulator input: share of cancellations the hotel manages to avoid.
+	measure 'Reduction Annulations %' = SELECTEDVALUE('Param Reduction Annulations'[Reduction Annulations], 0)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: Simulator
+		lineageTag: b8cf123e-a911-462a-965d-25f00069f299
+
+	/// Simulator input: share of the amount kept as a non refundable deposit.
+	measure 'Acompte %' = SELECTEDVALUE('Param Acompte'[Acompte], 0)
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: Simulator
+		lineageTag: cb7034b5-85fb-4857-b40a-cf438ba6d9c5
+
+	/// Simulator: revenue kept thanks to avoided cancellations.
+	measure 'Revenu Recupere' = [Revenu Perdu] * [Reduction Annulations %]
+		formatString: \$#,0
+		displayFolder: Simulator
+		lineageTag: 873452b9-b154-4182-acde-16ec37cf843b
+
+	/// Simulator: deposits kept on the remaining cancellations.
+	measure 'Acomptes Conserves' = ([Revenu Perdu] - [Revenu Recupere]) * [Acompte %]
+		formatString: \$#,0
+		displayFolder: Simulator
+		lineageTag: dfba03d0-60ca-47a4-bb2a-cbb2a67bedf1
+
+	/// Simulator: total extra revenue.
+	measure 'Gain Simule' = [Revenu Recupere] + [Acomptes Conserves]
+		formatString: \$#,0
+		displayFolder: Simulator
+		lineageTag: da4f22ee-87f9-4a71-bc33-ea0550c082ff
+
+	/// Simulator: net revenue after the two actions.
+	measure 'Revenu Net Simule' = [Revenu Net] + [Gain Simule]
+		formatString: \$#,0
+		displayFolder: Simulator
+		lineageTag: eef81583-0564-4612-b571-7fe3123be3c0
+
+	/// Simulator: cancellation rate after the reduction.
+	measure 'Taux Annulation Simule' = [Taux Annulation] * (1 - [Reduction Annulations %])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Simulator
+		lineageTag: 04f5b286-a32c-48e7-b5e6-840f66c2edca
+
+	/// Simulator: share of lost revenue after the two actions.
+	measure '% Revenu Perdu Simule' = DIVIDE([Revenu Perdu] - [Gain Simule], [Revenu Brut])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Simulator
+		lineageTag: 5e1bc798-78bc-4528-8fa5-4d65b98786a7
+
+	column 'Guest ID'
+		dataType: string
+		isHidden
+		lineageTag: 04900acd-980b-4e1e-b1b3-12a57ace9b07
+		summarizeBy: none
+		sourceColumn: Guest ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Guest Name'
+		dataType: string
+		isHidden
+		lineageTag: 181cb642-7a86-4d32-9d21-89c2603502c1
+		summarizeBy: none
+		sourceColumn: Guest Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nationality
+		dataType: string
+		isHidden
+		lineageTag: b6821f50-a434-43b3-8207-70142f26b460
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reservation ID'
+		dataType: string
+		isHidden
+		lineageTag: 7a4c2790-c979-40e9-98a6-97948e1ee062
+		summarizeBy: none
+		sourceColumn: Reservation ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check-In Date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: bebbd80e-9494-419a-8a0e-ee0cbd52fd13
+		summarizeBy: none
+		sourceColumn: Check-In Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Check-Out Date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: fdcb8d63-3723-438f-8322-d4a9a5962a11
+		summarizeBy: none
+		sourceColumn: Check-Out Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Room Type'
+		dataType: string
+		isHidden
+		lineageTag: 6e72c59b-b479-46e4-81a6-040fd22736df
+		summarizeBy: none
+		sourceColumn: Room Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Booking Channel'
+		dataType: string
+		isHidden
+		lineageTag: 9ef15cbf-47b3-44f7-8f70-fbeb6e3810cb
+		summarizeBy: none
+		sourceColumn: Booking Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		isHidden
+		lineageTag: f863109a-b1c6-43f7-8972-612aae6a97bd
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Amount ($)'
+		dataType: double
+		isHidden
+		lineageTag: 2f049f7f-225c-4175-9e6f-28016cf887f1
+		summarizeBy: sum
+		sourceColumn: Total Amount ($)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Adults
+		dataType: int64
+		formatString: 0
+		lineageTag: f8be617a-f90d-49d5-8582-6000ff530b1b
+		summarizeBy: sum
+		sourceColumn: Adults
+
+		annotation SummarizationSetBy = Automatic
+
+	column Children
+		dataType: int64
+		formatString: 0
+		lineageTag: 12e7d305-a63e-4110-b747-bb13481f3fc5
+		summarizeBy: sum
+		sourceColumn: Children
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Booking Date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 4ef807c8-b63e-42cc-b258-1687faf21a2b
+		summarizeBy: none
+		sourceColumn: Booking Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Lead Time (days)'
+		dataType: int64
+		formatString: 0
+		lineageTag: aa81015c-81e3-4003-ac98-eaa52ab18722
+		summarizeBy: sum
+		sourceColumn: Lead Time (days)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Special Requests'
+		dataType: string
+		lineageTag: e2911dc9-4661-4d80-bfb0-51db24bfc149
+		summarizeBy: none
+		sourceColumn: Special Requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amenities Used'
+		dataType: string
+		lineageTag: b48c398e-5ddc-4537-98b6-ee911880ded0
+		summarizeBy: none
+		sourceColumn: Amenities Used
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stay Reason'
+		dataType: string
+		isHidden
+		lineageTag: bfc1add2-a73c-4727-91c0-f5811b4504c2
+		summarizeBy: none
+		sourceColumn: Stay Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cancellation Status'
+		dataType: string
+		isHidden
+		lineageTag: f2fc2578-8b5e-4bc4-b3dd-41dd091fae67
+		summarizeBy: none
+		sourceColumn: Cancellation Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extra Services Costs ($)'
+		dataType: double
+		isHidden
+		lineageTag: e61a617e-16ba-4217-bcd5-052c655eee14
+		summarizeBy: sum
+		sourceColumn: Extra Services Costs ($)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Guest Rating (1-5)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 723c08c6-26ba-4829-9d8c-7b19b30df629
+		summarizeBy: sum
+		sourceColumn: Guest Rating (1-5)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Review'
+		dataType: string
+		lineageTag: efd41e50-8550-40c1-95b1-41048249404c
+		summarizeBy: none
+		sourceColumn: Customer Review
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loyalty Member'
+		dataType: string
+		lineageTag: 44e38ebd-ad7e-42a9-8267-868cb29c836e
+		summarizeBy: none
+		sourceColumn: Loyalty Member
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Frequency'
+		dataType: string
+		lineageTag: 16ac7389-6fa1-4d0e-9e3c-b2d598b7790c
+		summarizeBy: none
+		sourceColumn: Visit Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Incoherent'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0abbc70d-4e5c-47ea-82c1-b40907e1cfd5
+		summarizeBy: none
+		sourceColumn: Is Incoherent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statut Reservation' = SWITCH(TRUE(), Reservations[Is Incoherent], "Inconsistent", Reservations[Cancellation Status] = "Yes", "Cancelled", "Confirmed")
+		dataType: string
+		lineageTag: 353855db-5c45-4580-8a48-6f50677066ba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tranche Delai Ordre' = SWITCH(TRUE(), Reservations[Lead Time (days)] <= 7, 1, Reservations[Lead Time (days)] <= 14, 2, Reservations[Lead Time (days)] <= 30, 3, Reservations[Lead Time (days)] <= 45, 4, 5)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fda4472d-d349-489f-9e59-63c257f638a1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tranche Delai' = SWITCH(Reservations[Tranche Delai Ordre], 1, "0-7 days", 2, "8-14 days", 3, "15-30 days", 4, "31-45 days", "46-60 days")
+		dataType: string
+		lineageTag: f9678414-712e-4e5f-b052-669bbccadf8e
+		summarizeBy: none
+		sortByColumn: 'Tranche Delai Ordre'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duree Sejour (nuits)' = IF(ISBLANK(Reservations[Check-In Date]) || ISBLANK(Reservations[Check-Out Date]), BLANK(), DATEDIFF(Reservations[Check-In Date], Reservations[Check-Out Date], DAY))
+		dataType: int64
+		formatString: 0
+		lineageTag: 410a4cf3-7a5e-448a-9467-0a2d651102dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statut Mal Saisi'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3039bd79-39b4-416f-8e75-97ad2fd738ff
+		summarizeBy: none
+		sourceColumn: Statut Mal Saisi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extras Manquants'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e7f9c22-d089-4e7c-acad-b2257ac5347f
+		summarizeBy: none
+		sourceColumn: Extras Manquants
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Anomalie Dates'
+		dataType: string
+		lineageTag: 0245bcfe-808a-47e7-8f8e-9c60aacfee48
+		summarizeBy: none
+		sourceColumn: Anomalie Dates
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reservations = m
+		mode: import
+		source =
+				let
+				    S23 = hotel_reservations_2023_large,
+				    Id23 = Table.ReplaceValue(S23, "GUEST-", "GUEST-2023-", Replacer.ReplaceText, {"Guest ID"}),
+				    Res23 = Table.ReplaceValue(Id23, "RES-", "RES-2023-", Replacer.ReplaceText, {"Reservation ID"}),
+				    Fusion = Table.Combine({Res23, hotel_reservations_2024}),
+				    SansTel = Table.RemoveColumns(Fusion, {"Contact Phone"}),
+				    StatutFlag = Table.AddColumn(SansTel, "Statut Mal Saisi", each [Cancellation Status] <> "Yes" and [Cancellation Status] <> "No", type logical),
+				    Annulation = Table.TransformColumns(StatutFlag, {{"Cancellation Status", Text.Proper, type text}}),
+				    ExtrasFlag = Table.AddColumn(Annulation, "Extras Manquants", each [#"Check-In Date"] <> null and ([#"Extra Services Costs ($)"] = null or [#"Extra Services Costs ($)"] = ""), type logical),
+				    ExtrasVides = Table.ReplaceValue(ExtrasFlag, "", null, Replacer.ReplaceValue, {"Extra Services Costs ($)"}),
+				    Extras = Table.ReplaceValue(ExtrasVides, null, 0, Replacer.ReplaceValue, {"Extra Services Costs ($)"}),
+				    Split = Table.SplitColumn(Extras, "Number of Guests", Splitter.SplitTextByDelimiter(", "), {"Adults", "Children"}),
+				    Nombres = Table.TransformColumns(Split, {{"Adults", each if _ = null then null else Number.From(Text.BeforeDelimiter(_, " ")), Int64.Type}, {"Children", each if _ = null then null else Number.From(Text.BeforeDelimiter(_, " ")), Int64.Type}}),
+				    Types = Table.TransformColumnTypes(Nombres, {{"Total Amount ($)", type number}, {"Extra Services Costs ($)", type number}, {"Check-In Date", type date}, {"Check-Out Date", type date}, {"Booking Date", type date}}),
+				    Incoherence = Table.AddColumn(Types, "Is Incoherent", each [Cancellation Status] = "No" and [#"Check-In Date"] = null, type logical),
+				    Dates = Table.AddColumn(Incoherence, "Anomalie Dates", each if [#"Check-In Date"] = null then null else if [#"Check-In Date"] < [Booking Date] then "Check-in before booking" else if Duration.Days([#"Check-In Date"] - [Booking Date]) <> [#"Lead Time (days)"] then "Wrong lead time" else null, type nullable text)
+				in
+				    Dates
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

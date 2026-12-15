@@ -1,83 +1,95 @@
 # Hotel revenue (Power BI)
 
-Work in progress. Business Intelligence project at ESPRIM (4DS2, fall 2026).
+A Power BI report built on two years of hotel bookings (2023 and 2024, about 92,000 reservations) for a fictional hotel group called Open Heaven Hotels. The goal was to understand where revenue is lost, why guests cancel and what the hotel could do about it.
 
-## Context
+I started this as a Business Intelligence project at ESPRIM (4DS2, fall 2026) and then kept improving it on my own.
 
-Open Heaven Hotels is a fictional hotel chain that wants to understand its revenue. The report answers four questions:
+![Report demo](docs/demo.gif)
 
-1. How does net revenue change from one month to the next?
-2. How much money is lost because of cancellations?
-3. Which booking channels bring the most revenue?
-4. Where do the guests come from?
+## What I found
 
-![dashboard](screenshots/dashboard.png)
+* 40.4% of gross revenue is lost. That is $99.3M out of $245.9M, from cancellations and from bookings that never turned into a stay.
+* 3,903 bookings in 2024 were marked as not cancelled but have no stay dates. I treated them as no shows or cancellations that were never entered. They hide $9.9M of losses.
+* The cancellation rate is about 42% in every segment: channel, room type, payment method and lead time all give the same result. A machine learning model confirms it (AUC 0.51), so no single factor explains cancellations.
+* Net revenue grew 9% in 2024. Stays went up 11% while the average daily rate went down 0.7%, so growth came from volume and not from price.
+* Europe brings 35% of net revenue, ahead of Asia with 22%.
+* With 20% fewer cancellations and a 20% non refundable deposit, the hotel would earn about $35.7M more over two years.
 
-## What the dashboard shows
+## The report
 
-- Gross revenue is 245.85M, but 89.41M of it is lost to cancellations. That's 36% of the revenue, with a cancellation rate of 38% over about 92k reservations.
-- The loss is almost the same on every room type (around 20% each) and every booking channel. So it doesn't come from one channel or one type of room. It looks more like a general problem with the cancellation policy.
-- Europe brings by far the most revenue, then Asia.
-- Revenue goes up in the middle of 2024, then drops at the end of the period.
+The report has 10 pages:
 
-## Data
+1. Overview with the main KPIs
+2. Key findings, a one page summary with links to each analysis
+3. Hotel performance with room nights, ADR and a 12 month forecast for 2025
+4. Revenue and losses
+5. Channels and markets
+6. Cancellations
+7. Guests and satisfaction
+8. Simulator to test a cancellation policy and a deposit policy
+9. Data quality with the audit of the raw files
+10. Monthly tracking, each month against the previous one
 
-Two Excel files of reservations, one for 2023 and one for 2024, about 92,000 rows together. Each row is a reservation: guest, nationality, room, dates, channel, payment, amount, extras, cancellation, rating...
+There is also a drill through page for each booking channel and a custom tooltip on the monthly charts.
 
-The files came with the course, so they are not in this repo. They also contain guest names.
+| Overview | Key findings |
+|---|---|
+| ![](docs/screenshots/01_overview.png) | ![](docs/screenshots/02_key_findings.png) |
+| Hotel performance | Simulator |
+| ![](docs/screenshots/03_performance.png) | ![](docs/screenshots/08_simulator.png) |
+| Cancellations | Data quality |
+| ![](docs/screenshots/06_cancellations.png) | ![](docs/screenshots/09_data_quality.png) |
 
-## Cleaning in Power Query
+All pages are in [docs/screenshots](docs/screenshots) and in the [PDF export](docs/report.pdf).
 
-The full M code is in the `power-query` folder. What I did on the reservations table:
+## How it is built
 
-- Both files used the same IDs for different people, so I added the year to the 2023 IDs before merging. Without that, two guests would have been counted as one.
-- I removed the phone numbers (personal data, not useful here).
-- Some cancellation values were "no" and others "No", which would show up as two values in the filter, so I normalized them.
-- Empty extra costs became 0 so the sums work.
-- "2 Adults, 1 Child" was split into two number columns.
-- I flagged reservations that are not cancelled but have no check-in date (about 4,000). They stay in the data but are counted separately.
+Data preparation is done in Power Query. The two yearly files are combined, the cancellation status is cleaned (some values were typed in lowercase), missing extras are set to 0 and the phone numbers are removed because they are invalid and not needed.
 
-## Data model
+The model is a star schema with one fact table (Reservations) and dimensions for date, guest, geography, room, channel, payment and stay reason. The booking date relationship is active and the check in date relationship is used through USERELATIONSHIP for the stay based KPIs.
 
-A star schema: one fact table (`Reservations`, one row per reservation) and 7 dimensions used to filter it.
+Some of the Power BI features used:
 
-```mermaid
-erDiagram
-    Reservations }o--|| Dim_Date : "Booking Date"
-    Reservations }o--|| Dim_Geography : Nationality
-    Reservations }o--|| Dim_Room : "Room Type"
-    Reservations }o--|| Dim_Channel : "Booking Channel"
-    Reservations }o--|| Dim_Payment : "Payment Method"
-    Reservations }o--|| Dim_StayReason : "Stay Reason"
-    Reservations ||--|| Dim_Guest : "Guest ID"
-```
+* DAX measures for hotel KPIs (ADR, room nights sold, lost revenue, cancellation rate) and year over year comparison
+* A calculation group to switch between value, year to date, previous year and change vs previous year
+* A field parameter to choose the measure shown on the channels page
+* What if parameters for the simulator
+* Built in forecast on the net revenue line chart
+* Row level security with one role per region (Europe and Asia)
+* Drill through, report page tooltip and page navigation buttons
+* A custom theme
 
-- `Dim_Date` is a calendar I generated, from November 2022 to January 2025. Time functions like DATEADD need a continuous date table to work.
-- `Dim_Geography` adds a region to each of the 40 nationalities, because 40 bars on a chart are unreadable and 7 regions are easy to compare.
-- `Dim_Channel` adds whether the channel is online or not.
-
-## DAX measures
-
-The 9 measures are in the `dax` folder. The main ones:
-
-- Revenu Brut: total amount plus extra services
-- Revenu Perdu: amount of the cancelled reservations
-- Revenu Net: gross minus lost
-- Revenu Net Mois Precedent: net revenue of the previous month, used to compare with the current one
-
-```dax
-Revenu Perdu = CALCULATE(SUM(Reservations[Total Amount ($)]), Reservations[Cancellation Status] = "Yes")
-Revenu Net Mois Precedent = CALCULATE([Revenu Net], DATEADD(Dim_Date[Date], -1, MONTH))
-```
-
-The others are the variation in %, the cancellation rate, the share of lost revenue, the number of reservations and the number of incoherent rows.
+The project is saved in PBIP format, so the report and the model are stored as text files (PBIR and TMDL). This makes changes easy to follow in Git.
 
 ## Things I had to think about
 
-- A reservation has a booking date, a check-in date and a check-out date. I linked the calendar to the booking date, so the revenue of a reservation is counted in the month it was booked.
-- At first the months on the line chart were in alphabetical order. I had to sort the axis by the "Annee Mois" column.
+* A reservation has a booking date, a check in date and a check out date. I linked the calendar to the booking date, so revenue is counted in the month it was booked. For hotel KPIs like room nights and ADR I use the check in date instead, through an inactive relationship.
+* Both files used the same guest IDs for different people, so I added the year to the 2023 IDs before merging. Without that, two guests would have been counted as one.
+* At first I counted only declared cancellations as lost revenue (36%). Then I noticed the 3,903 bookings with no stay and no cancellation, all in 2024, exactly in the months where declared cancellations almost disappear. Counting them as lost brings the rate to 40.4%.
+* At first the months on the line charts were in alphabetical order. I had to sort the axis by a month number column.
 
-## Next steps
+## Python notebook
 
-- [ ] A page listing the incoherent reservations
-- [ ] A deeper look at cancellations
+The notebook in [notebook/hotel_analysis.ipynb](notebook/hotel_analysis.ipynb) checks the data quality, tests with a chi square test and Cramér's V whether any booking characteristic is linked to cancellations, and trains a logistic regression and a random forest. Both models score close to 0.5, which means cancellations look random in this dataset. It also shows that the written reviews do not match the star ratings, so they cannot be used for a sentiment analysis.
+
+## Run it yourself
+
+1. Install Power BI Desktop (recent version, with PBIP support).
+2. Get the two data files, `hotel_reservations_2023.xlsx` and `hotel_reservations_2024.xlsx`. They are not included in this repository because they come from course material.
+3. Open `Hotel_BI_Portfolio.pbip`.
+4. In Transform data, set the `DataFolder` parameter to the folder that contains the two files, then refresh.
+
+For the notebook, put the same two files in a `data` folder next to the notebook.
+
+## Note on the data
+
+The dataset is synthetic. Ratings average 3.00 everywhere and there are only 5 different review texts, assigned at random. The findings above are true for this dataset but should not be read as facts about the real hotel industry.
+
+## Tools
+
+Power BI Desktop, Power Query, DAX, Python (pandas, scikit-learn, scipy, seaborn).
+
+## Author
+
+Shayma Majdoub, engineering student in Data Science and AI at ESPRIM, Tunisia.
+[LinkedIn](https://www.linkedin.com/in/shayma-majdoub)

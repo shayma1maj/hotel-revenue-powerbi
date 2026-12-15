@@ -1,0 +1,49 @@
+table Dim_Guest
+	lineageTag: d4ea78b3-5a52-44f1-9a6f-dd594e492fe0
+
+	column 'Guest ID'
+		dataType: string
+		isHidden
+		lineageTag: 9f878707-c0f9-4139-beb5-94e8b75c00ff
+		summarizeBy: none
+		sourceColumn: Guest ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Guest Name'
+		dataType: string
+		lineageTag: bca44eda-4999-43c5-bf7f-2fa2f464050d
+		summarizeBy: none
+		sourceColumn: Guest Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loyalty Member'
+		dataType: string
+		lineageTag: 5b355cdb-f207-4a45-a65d-d33eb207333d
+		summarizeBy: none
+		sourceColumn: Loyalty Member
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Frequency'
+		dataType: string
+		lineageTag: e834e6cb-b9b8-46ae-921a-c2afe1c2286f
+		summarizeBy: none
+		sourceColumn: Visit Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Guest = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Reservations, {"Guest ID", "Guest Name", "Loyalty Member", "Visit Frequency"}), {"Guest ID"}),
+				    Fidelite = Table.TransformColumns(Source, {{"Loyalty Member", each if _ = null or Text.Trim(_) = "" then "None" else _, type text}})
+				in
+				    Fidelite
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

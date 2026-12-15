@@ -1,0 +1,35 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["hotel_reservations_2023_large","hotel_reservations_2024","Reservations","Dim_Geography","Dim_Date","Dim_Guest","Dim_Room","Dim_Channel","Dim_Payment","Dim_StayReason"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table Reservations
+ref table Dim_Geography
+ref table Dim_Date
+ref table Dim_Guest
+ref table Dim_Room
+ref table Dim_Channel
+ref table Dim_Payment
+ref table Dim_StayReason
+ref table 'Param Reduction Annulations'
+ref table 'Param Acompte'
+ref table Indicateur
+ref table 'Controles Qualite'
+ref table Periode
+
+ref role 'Responsable Asie'
+ref role 'Responsable Europe'
+
+ref cultureInfo fr-FR
+

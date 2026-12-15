@@ -1,0 +1,32 @@
+table Dim_Channel
+	lineageTag: 7dcf1cad-06ae-40aa-982b-4a079fa9b2b0
+
+	column 'Booking Channel'
+		dataType: string
+		lineageTag: a0533bcc-f071-4cb3-9891-fbacdfc9bc4d
+		summarizeBy: none
+		sourceColumn: Booking Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Type'
+		dataType: string
+		lineageTag: 0099aa24-4d50-4593-9ffa-7d9a03f0d7e8
+		summarizeBy: none
+		sourceColumn: Channel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Channel = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Reservations, {"Booking Channel"})),
+				    Type = Table.AddColumn(Source, "Channel Type", each if Text.StartsWith([Booking Channel], "Online") then "Online" else "Offline", type text)
+				in
+				    Type
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

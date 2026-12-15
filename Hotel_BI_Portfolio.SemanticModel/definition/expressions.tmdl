@@ -1,0 +1,33 @@
+expression DataFolder = "C:\HotelBI\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5d1c7a2e-3b8f-4e61-9a0c-7f2b4c8d9e10
+
+	annotation PBI_ResultType = Text
+
+expression hotel_reservations_2023_large =
+		let
+		    Source = Excel.Workbook(File.Contents(DataFolder & "hotel_reservations_2023.xlsx"), null, true),
+		    hotel_reservations_2023_large_Sheet = Source{[Item="hotel_reservations_2023_large",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(hotel_reservations_2023_large_Sheet, [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Guest ID", type text}, {"Guest Name", type text}, {"Nationality", type text}, {"Contact Phone", Int64.Type}, {"Reservation ID", type text}, {"Check-In Date", type date}, {"Check-Out Date", type date}, {"Room Type", type text}, {"Booking Channel", type text}, {"Payment Method", type text}, {"Total Amount ($)", type number}, {"Number of Guests", type text}, {"Booking Date", type date}, {"Lead Time (days)", Int64.Type}, {"Special Requests", type text}, {"Amenities Used", type text}, {"Stay Reason", type text}, {"Cancellation Status", type text}, {"Extra Services Costs ($)", type number}, {"Guest Rating (1-5)", Int64.Type}, {"Customer Review", type text}, {"Loyalty Member", type text}, {"Visit Frequency", type text}})
+		in
+		    #"Type modifié"
+	lineageTag: 234ea809-9f6c-4272-b13d-ab06949a8cf7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression hotel_reservations_2024 =
+		let
+		    Source = Excel.Workbook(File.Contents(DataFolder & "hotel_reservations_2024.xlsx"), null, true),
+		    hotel_reservations_2024_Sheet = Source{[Item="hotel_reservations_2024",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(hotel_reservations_2024_Sheet, [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Guest ID", type text}, {"Guest Name", type text}, {"Nationality", type text}, {"Contact Phone", Int64.Type}, {"Reservation ID", type text}, {"Check-In Date", type date}, {"Check-Out Date", type date}, {"Room Type", type text}, {"Booking Channel", type text}, {"Payment Method", type text}, {"Total Amount ($)", type number}, {"Number of Guests", type text}, {"Booking Date", type date}, {"Lead Time (days)", Int64.Type}, {"Special Requests", type text}, {"Amenities Used", type text}, {"Stay Reason", type text}, {"Cancellation Status", type text}, {"Extra Services Costs ($)", type text}, {"Guest Rating (1-5)", Int64.Type}, {"Customer Review", type text}, {"Loyalty Member", type text}, {"Visit Frequency", type text}})
+		in
+		    #"Type modifié"
+	lineageTag: 742749c6-4817-4fcc-a240-068d08c056c8
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

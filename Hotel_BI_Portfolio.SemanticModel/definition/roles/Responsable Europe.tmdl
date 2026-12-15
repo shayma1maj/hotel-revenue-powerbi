@@ -1,0 +1,8 @@
+/// Demo of row level security: this manager only sees reservations from Europe.
+role 'Responsable Europe'
+	modelPermission: read
+
+	tablePermission Dim_Geography = [Region] = "Europe"
+
+	annotation PBI_Id = 4e1aa778b7d0488e854035f473197529
+

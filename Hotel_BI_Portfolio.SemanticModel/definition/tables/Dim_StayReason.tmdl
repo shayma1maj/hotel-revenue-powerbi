@@ -1,0 +1,23 @@
+table Dim_StayReason
+	lineageTag: 555e67ce-1c4b-45e1-8ac9-9e77acd0299e
+
+	column 'Stay Reason'
+		dataType: string
+		lineageTag: 17a14490-b791-4dde-b053-17bfdcb4a17c
+		summarizeBy: none
+		sourceColumn: Stay Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_StayReason = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Reservations, {"Stay Reason"}))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
