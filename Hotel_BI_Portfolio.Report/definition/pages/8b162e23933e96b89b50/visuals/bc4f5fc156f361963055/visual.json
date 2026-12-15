@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bc4f5fc156f361963055",
+  "position": {
+    "x": 20,
+    "y": 710,
+    "z": 1800,
+    "height": 350,
+    "width": 1880,
+    "tabOrder": 1800
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Controles Qualite"
+                    }
+                  },
+                  "Property": "Controle"
+                }
+              },
+              "queryRef": "Controles Qualite.Controle",
+              "nativeQueryRef": "Controle",
+              "displayName": "Check"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "Lignes Concernees"
+                }
+              },
+              "queryRef": "Reservations.Lignes Concernees",
+              "nativeQueryRef": "Lignes Concernees",
+              "displayName": "Rows affected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reservations"
+                    }
+                  },
+                  "Property": "% Lignes Concernees"
+                }
+              },
+              "queryRef": "Reservations.% Lignes Concernees",
+              "nativeQueryRef": "% Lignes Concernees",
+              "displayName": "% of bookings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Controles Qualite"
+                    }
+                  },
+                  "Property": "Traitement"
+                }
+              },
+              "queryRef": "Controles Qualite.Traitement",
+              "nativeQueryRef": "Traitement",
+              "displayName": "Treatment applied"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Controles Qualite"
+                  }
+                },
+                "Property": "Ordre"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quality audit: 6 checks run on the 92,000 bookings'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Main impact: +$9.87M of lost revenue, lost revenue rate of 40.4% instead of 36.4%'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
